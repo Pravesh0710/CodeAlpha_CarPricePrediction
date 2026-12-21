@@ -79,10 +79,10 @@ This project is being developed as part of the **CodeAlpha Internship – Machin
 - [x] Feature engineering
 - [x] Categorical feature encoding
 - [x] Feature and target separation
-- [ ] Train-test split
-- [ ] Machine learning model training
-- [ ] Model evaluation and comparison
-- [ ] Prediction on new data
+- [x] Train-test split
+- [x] Machine learning model training
+- [x] Model evaluation and comparison
+- [x] Prediction on new data
 
 ## Upcoming Work
 
