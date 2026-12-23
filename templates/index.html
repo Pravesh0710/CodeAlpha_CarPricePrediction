@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoValue | Car Price Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Auto<span>Value.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#predict">Predict Price</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p class="tagline">SMART CAR VALUATION</p>
+
+                <h1>Discover Your Car's
+                    <span>Real Value.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Get an estimated resale value for your vehicle
+                    using machine learning.
+                </p>
+
+                <a href="#predict" class="hero-btn">
+                    Estimate Car Price
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Prediction Section -->
+        <section class="prediction-section" id="predict">
+
+            <div class="section-heading">
+                <p class="tagline">CAR PRICE ESTIMATOR</p>
+
+                <h2>Enter Vehicle Details</h2>
+
+                <p>
+                    Provide your vehicle information to calculate
+                    its estimated resale price.
+                </p>
+            </div>
+
+
+            <div class="prediction-container">
+
+                <form id="predictionForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="present_price">
+                                Present Price (Lakhs)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="present_price"
+                                name="present_price"
+                                placeholder="Example: 5.59"
+                                min="0.01"
+                                step="0.01"
+                                required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="year">Manufacturing Year</label>
+
+                            <input
+                                type="number"
+                                id="year"
+                                name="year"
+                                placeholder="Example: 2018"
+                                min="1990"
+                                max="2026"
+                                required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="kms_driven">
+                                Kilometers Driven
+                            </label>
+
+                            <input
+                                type="number"
+                                id="kms_driven"
+                                name="kms_driven"
+                                placeholder="Example: 30000"
+                                min="0"
+                                required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="fuel_type">Fuel Type</label>
+
+                            <select id="fuel_type" name="fuel_type" required>
+                                <option value="">Select fuel type</option>
+                                <option value="Petrol">Petrol</option>
+                                <option value="Diesel">Diesel</option>
+                                <option value="CNG">CNG</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="selling_type">Seller Type</label>
+
+                            <select id="selling_type" name="selling_type"
+                                    required>
+                                <option value="">Select seller type</option>
+                                <option value="Dealer">Dealer</option>
+                                <option value="Individual">Individual</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="transmission">Transmission</label>
+
+                            <select id="transmission"
+                                    name="transmission" required>
+                                <option value="">Select transmission</option>
+                                <option value="Manual">Manual</option>
+                                <option value="Automatic">Automatic</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="owner">Previous Owners</label>
+
+                            <select id="owner" name="owner" required>
+                                <option value="">Select owners</option>
+                                <option value="0">First Owner</option>
+                                <option value="1">Second Owner</option>
+                                <option value="2">Third Owner</option>
+                                <option value="3">Fourth or More</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <select id="car_name" name="car_name" required>
+                                <option value="">Select vehicle</option>
+                                {% for name in car_names %}
+                                    <option value="{{ name }}">{{ name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+
+                    </div>
+
+
+                    <button type="submit" id="predictBtn">
+                        Predict Car Price
+                    </button>
+
+                </form>
+
+
+                <!-- Prediction Result -->
+                <div class="result-box" id="resultBox">
+
+                    <p class="result-label">ESTIMATED RESALE VALUE</p>
+
+                    <h2 id="predictedPrice">₹ 0.00 Lakhs</h2>
+
+                    <p id="resultMessage">
+                        Your predicted car price will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>AutoValue | Machine Learning Based Car Price Prediction</p>
+        <p>Developed using Python, Flask and Machine Learning</p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=2"></script>
+    </script>
+
+</body>
+</html>
