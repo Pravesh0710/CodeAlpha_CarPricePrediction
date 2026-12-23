@@ -2,6 +2,7 @@
 
 A Machine Learning project focused on predicting the selling price of used cars based on various features such as car age, present price, kilometers driven, fuel type, seller type, transmission, and ownership history.
 
+
 ## Project Overview
 
 The objective of this project is to explore a used-car dataset, understand the factors affecting car prices, preprocess the data, and develop a machine learning model to predict the selling price of a used car.
@@ -79,10 +80,10 @@ This project is being developed as part of the **CodeAlpha Internship – Machin
 - [x] Feature engineering
 - [x] Categorical feature encoding
 - [x] Feature and target separation
-- [ ] Train-test split
-- [ ] Machine learning model training
-- [ ] Model evaluation and comparison
-- [ ] Prediction on new data
+- [x] Train-test split
+- [x] Machine learning model training
+- [x] Model evaluation and comparison
+- [x] Prediction on new data
 
 ## Upcoming Work
 
