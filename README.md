@@ -1,149 +1,125 @@
-# Car Price Prediction
+# Car Price Prediction System
 
-A Machine Learning project focused on predicting the selling price of used cars based on various features such as car age, present price, kilometers driven, fuel type, seller type, transmission, and ownership history.
+A Machine Learning-based web application that predicts the estimated resale value of a used car based on its specifications and usage details.
 
+The system uses a trained regression model and a Flask-based web interface to provide quick and convenient car price predictions.
 
-## Project Overview
+## Features
 
-The objective of this project is to explore a used-car dataset, understand the factors affecting car prices, preprocess the data, and develop a machine learning model to predict the selling price of a used car.
+- **Car Price Prediction:** Estimates the resale value of a used car.
+- **User-Friendly Interface:** Simple web interface for entering car details.
+- **Machine Learning Integration:** Uses a trained regression model for predictions.
+- **Car Details Input:** Accepts information such as present price, kilometers driven, ownership history, car name, and manufacturing year.
+- **Flask Backend:** Connects the frontend with the machine learning model.
+- **Real-Time Results:** Displays the predicted resale price based on user input.
 
-This project is being developed as part of the **CodeAlpha Internship – Machine Learning**.
+## Tech Stack
 
-## Dataset Information
-
-- **Dataset:** Car Data
-- **Total Records:** 301 (299 after duplicate removal)
-- **Original Features:** 9
-- **Target Variable:** `Selling_Price`
-
-### Dataset Features
-
-| Feature | Description |
+| Technology | Purpose |
 |---|---|
-| Car_Name | Name of the car |
-| Year | Manufacturing year |
-| Selling_Price | Selling price of the car (target) |
-| Present_Price | Current ex-showroom price |
-| Driven_kms | Kilometers driven |
-| Fuel_Type | Petrol, Diesel, or CNG |
-| Selling_type | Dealer or Individual |
-| Transmission | Manual or Automatic |
-| Owner | Number of previous owners |
+| Python | Core programming |
+| Flask | Web application backend |
+| Pandas | Data manipulation |
+| NumPy | Numerical computations |
+| Scikit-learn | Machine Learning |
+| HTML | Webpage structure |
+| CSS | User interface styling |
+| JavaScript | Frontend interactions |
+| Pickle / Joblib | Model serialization |
 
-*Note: Price values are represented in lakhs in the commonly used version of this dataset.*
+## Machine Learning Workflow
 
-## Technologies Used
+1. **Data Collection:** Load the used car dataset.
+2. **Data Preprocessing:** Clean and prepare the dataset.
+3. **Feature Engineering:** Process car names and other categorical features.
+4. **Model Training:** Train a regression model using historical car data.
+5. **Model Serialization:** Save the trained model for future predictions.
+6. **Web Integration:** Integrate the model with Flask.
+7. **Prediction:** Accept user inputs and display the estimated resale value.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook / VS Code
+## Input Features
 
-## Project Workflow
-
-### 1. Data Exploration
-- Loaded and inspected the dataset.
-- Checked dataset dimensions and data types.
-- Analyzed statistical summaries.
-- Examined unique categorical values.
-
-### 2. Data Cleaning
-- Checked for missing values.
-- Identified and removed duplicate records.
-- Verified data consistency.
-
-### 3. Exploratory Data Analysis (EDA)
-- Analyzed numerical features.
-- Studied correlations between variables.
-- Created a correlation heatmap.
-- Examined the relationship between car age and selling price.
-
-### 4. Feature Engineering
-- Created a new feature named `Car_Age` using the manufacturing year.
-- Removed the original `Year` column after creating `Car_Age`.
-
-### 5. Data Preprocessing
-- Applied One-Hot Encoding to categorical features.
-- Separated independent variables (X) and target variable (y).
-- Prepared the dataset for machine learning.
-
-## Current Progress
-
-- [x] Dataset loading and inspection
-- [x] Missing-value analysis
-- [x] Duplicate detection and removal
-- [x] Exploratory Data Analysis
-- [x] Correlation analysis
-- [x] Feature engineering
-- [x] Categorical feature encoding
-- [x] Feature and target separation
-- [x] Train-test split
-- [x] Machine learning model training
-- [x] Model evaluation and comparison
-- [x] Prediction on new data
-
-## Upcoming Work
-
-The next phase will focus on building and evaluating machine learning regression models, including:
-
-- Linear Regression
-- Random Forest Regressor
-
-Models will be evaluated using:
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
-The best-performing model will be selected for predicting used-car selling prices.
+- Car Name
+- Present Price
+- Kilometers Driven
+- Number of Previous Owners
+- Car Manufacturing Year
 
 ## Project Structure
 
 ```text
-CodeAlpha_CarPricePrediction/
+CarPricePrediction/
 │
-├── car prediction.py
-├── car data.csv
-├── README.md
+├── app.py
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── css/
+│   └── js/
+│
+├── model/
+│   └── trained_model.pkl
+│
+├── dataset/
+│   └── car_data.csv
+│
 ├── requirements.txt
-└── .gitignore
+└── README.md
 ```
 
-## How to Run the Project
+*Adjust the structure above to match your actual repository.*
 
-**1. Clone the repository**
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CodeAlpha_CarPricePrediction.git
+git clone https://github.com/Pravesh0710/CarPricePrediction.git
 ```
 
-**2. Navigate to the project directory**
+### 2. Navigate to the Project Directory
 
 ```bash
-cd CodeAlpha_CarPricePrediction
+cd CarPricePrediction
 ```
 
-**3. Install dependencies**
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Run the Python script**
+### 4. Run the Flask Application
 
 ```bash
-python "car prediction.py"
+python app.py
+```
+
+### 5. Open in Your Browser
+
+```text
+http://127.0.0.1:5000/
 ```
 
 ## Project Objective
 
-To build a reliable regression model that estimates used-car selling prices and understand how different vehicle characteristics influence resale value.
+The objective of this project is to apply machine learning techniques to estimate used car resale prices and demonstrate the practical integration of a trained regression model into a web application.
+
+## Future Improvements
+
+- Compare multiple regression algorithms.
+- Improve prediction accuracy through hyperparameter tuning.
+- Add interactive data visualizations.
+- Deploy the application online.
+- Enhance the user interface and user experience.
+
+## Author
+
+**Pravesh Pacholi**
+
+- GitHub: [Pravesh0710](https://github.com/Pravesh0710)
 
 ---
 
-**Status:** In Progress
-
-**Developed by:** Pravesh Pacholi
+If you find this project interesting, consider giving it a star.
